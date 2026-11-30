@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PILOT AdTech — cookieless audience infrastructure | CoinX Media</title>
+<meta name="description" content="PILOT AdTech: licencjonowana infrastruktura grafu bez cookies. Piksel i S2S, dopasowanie kontekstu sklepu do profili gospodarstw domowych i automatyczny re-engagement. 30-dniowy PILOT rozliczany za wynik.">
+<meta name="theme-color" content="#08211A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PILOT AdTech — pilotujesz kampanie, my pilotujemy wyniki">
+<meta property="og:description" content="Cookieless audience infrastructure for D2C brands. Pixel + S2S, Dual-Engine graph matching, 30-day PILOT.">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308211A'/%3E%3Cpath d='M32 15l9 15-9 19-9-19z' fill='%2314B87A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#08211A;--ink2:#0C2B22;--ink3:#113A2E;
+  --green:#0FA36B;--green2:#14B87A;--green-d:#0B7A50;
+  --lime:#B7F171;--mint:#EDF7F2;--mint2:#DCF0E7;
+  --paper:#FFFFFF;--line:#DDE9E3;--line2:#C7DBD2;
+  --muted:#5F7C72;--text:#173E32;
+  --disp:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,5vw,64px);
+  --r:18px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--disp);color:var(--ink);margin:0;line-height:1.08;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--green-d);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--green);display:block}
+.lead{font-size:clamp(16.5px,1.55vw,19.5px);color:var(--muted);max-width:58ch}
+section{position:relative;scroll-margin-top:88px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:100px;
+  font-weight:600;font-size:15.5px;transition:.22s;border:1px solid transparent;white-space:nowrap;text-align:center}
+.btn svg{width:16px;height:16px}
+.btn-p{background:var(--ink);color:#fff}
+.btn-p:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn-g{border-color:var(--line2);color:var(--ink);background:#fff}
+.btn-g:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-lime:hover{background:#c9ff8a;transform:translateY(-1px)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,border-color .3s,box-shadow .3s;border-bottom:1px solid transparent}
+.hdr.on{background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.1);border-color:var(--line);box-shadow:0 1px 0 rgba(8,33,26,.02)}
+.hdr-in{display:flex;align-items:center;gap:22px;height:78px;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo .mark{width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:0 0 auto}
+.logo .mark svg{width:17px;height:17px}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav{margin-left:auto;display:flex;gap:26px;font-size:14.5px;font-weight:500}
+.nav a{color:var(--text);position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--green);transition:width .25s}
+.nav a:hover::after{width:100%}
+.lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line2);border-radius:100px;padding:3px;font-size:12.5px;font-weight:600}
+.lang button{padding:5px 10px;border-radius:100px;color:var(--muted);transition:.2s;letter-spacing:.04em}
+.lang button.on{background:var(--ink);color:#fff}
+.hdr .btn{padding:11px 20px;font-size:14px}
+.lang.mob{display:none}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line2);border-radius:12px;align-items:center;justify-content:center}
+.burger span{width:18px;height:1.6px;background:var(--ink);position:relative;display:block}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:var(--ink);transition:.25s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.on span{background:transparent}
+.burger.on span::before{top:0;transform:rotate(45deg)}
+.burger.on span::after{top:0;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  padding:90px var(--pad) 40px;transform:translateY(-101%);transition:transform .42s cubic-bezier(.65,0,.3,1)}
+.mnav.open{transform:none}
+.mnav a{font-family:var(--disp);font-size:clamp(26px,8vw,38px);font-weight:600;padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.mnav a i{font-style:normal;font-size:13px;color:var(--muted);font-family:var(--body)}
+.mnav .mcta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.mnav .mcta .btn{flex:1;font-size:15.5px;font-family:var(--body);font-weight:600;padding:15px 20px;border:0;justify-content:center}
+
+/* hero */
+.hero{position:relative;padding:clamp(110px,14vw,160px) 0 clamp(50px,6vw,80px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-25% -10% auto auto;width:min(760px,80vw);aspect-ratio:1;z-index:-2;
+  background:radial-gradient(circle at 50% 50%,rgba(20,184,122,.16),rgba(20,184,122,0) 62%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-3;background-image:radial-gradient(rgba(8,33,26,.055) 1px,transparent 1px);
+  background-size:26px 26px;mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(30px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,4.5vw,54px);margin:20px 0 0;letter-spacing:-.03em}
+.hero h1 span{color:var(--green-d)}
+.hero .lead{margin-top:22px}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:13px;color:var(--muted)}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta i{width:5px;height:5px;border-radius:50%;background:var(--green);display:block}
+/* panel */
+.panel{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:0 30px 60px -30px rgba(8,33,26,.22),0 2px 6px rgba(8,33,26,.04)}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:2px 4px 14px}
+.live{white-space:nowrap}
+.panel-top b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--green-d);font-weight:600}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 0 rgba(20,184,122,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(20,184,122,0)}100%{box-shadow:0 0 0 0 rgba(20,184,122,0)}}
+.flow{display:grid;gap:9px}
+.fnode{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;
+  font-size:13.5px;transition:.4s;position:relative;overflow:hidden}
+.fnode .dot{width:26px;height:26px;border-radius:8px;background:var(--mint);display:grid;place-items:center;flex:0 0 auto;
+  font-family:var(--disp);font-size:11px;font-weight:600;color:var(--green-d)}
+.fnode b{font-weight:600;color:var(--ink);font-size:13.5px;display:block}
+.fnode small{color:var(--muted);font-size:11.5px;display:block;margin-top:1px}
+.fnode.act{border-color:rgba(20,184,122,.55);background:linear-gradient(90deg,rgba(20,184,122,.08),rgba(20,184,122,.01));transform:translateX(3px)}
+.fnode.act .dot{background:var(--green2);color:#fff}
+.fnode::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(20,184,122,.14),transparent);
+  transform:translateX(-100%);opacity:0}
+.fnode.act::after{animation:sweep 1.6s ease-in-out infinite;opacity:1}
+@keyframes sweep{to{transform:translateX(100%)}}
+.panel-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);font-size:11.5px;color:var(--muted)}
+.panel-foot b{color:var(--ink)}
+.chipset{display:flex;gap:6px;flex-wrap:wrap}
+.chipset span{padding:4px 9px;border-radius:100px;background:var(--mint);color:var(--green-d);font-size:10.5px;font-weight:600;letter-spacing:.04em}
+
+/* trust strip */
+.strip{border-block:1px solid var(--line);background:#fff}
+.strip-in{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between;align-items:center;padding:18px 0;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.strip-in span{display:inline-flex;align-items:center;gap:8px}
+.strip-in svg{width:14px;height:14px;color:var(--green)}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,124px) 0}
+.sec-head{max-width:760px}
+.sec-head h2{font-size:clamp(28px,3.9vw,46px);margin:16px 0 16px}
+.sec-head p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+
+/* comparison */
+.cmp{background:var(--mint);border-block:1px solid var(--line)}
+.cmp-head{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:34px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line2);border-radius:100px;padding:4px;font-size:13.5px;font-weight:600}
+.seg button{padding:9px 18px;border-radius:100px;color:var(--muted);transition:.2s}
+.seg button.on{background:var(--ink);color:#fff}
+.cmp-table{display:grid;grid-template-columns:170px 1fr 1fr;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:#fff}
+.cmp-table>div{padding:18px 20px;border-bottom:1px solid var(--line);font-size:14.6px;transition:.35s}
+.cmp-table>div:nth-last-child(-n+3){border-bottom:0}
+.cmp-table .h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#fff}
+.cmp-table .row{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--mint)}
+.cmp-table .old{color:#4F7264}
+.cmp-table .new{color:var(--ink);font-weight:500}
+.cmp-table.pick-new .new{background:rgba(20,184,122,.055)}
+.cmp-table.pick-old .old{background:rgba(20,184,122,.055)}
+.cmp-foot{margin-top:16px;font-size:12.5px;color:var(--muted)}
+
+/* dual engine */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,26px);margin-top:44px;position:relative}
+@media(min-width:1081px){.duo{gap:76px}}
+.engine{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,34px);transition:.3s;position:relative;overflow:hidden}
+.engine:hover{border-color:var(--line2);box-shadow:0 24px 50px -34px rgba(8,33,26,.4);transform:translateY(-3px)}
+.engine .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--green-d);margin-bottom:16px}
+.engine .tag i{width:22px;height:22px;border-radius:7px;background:var(--mint);display:grid;place-items:center;font-style:normal;font-size:11px;font-family:var(--disp)}
+.engine h3{font-size:clamp(21px,2.4vw,27px);margin-bottom:12px}
+.engine p{color:var(--muted);font-size:15.5px}
+.engine ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+.engine li{position:relative;padding-left:22px;font-size:14.2px;color:var(--text)}
+.engine li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--mint2);
+  border:1.5px solid var(--green2)}
+.match{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:66px;height:66px;border-radius:50%;
+  background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:var(--disp);font-size:10px;letter-spacing:.14em;font-weight:600;
+  box-shadow:0 0 0 8px #fff}
+.duo-wrap{position:relative}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,30px);margin-top:46px;counter-reset:s}
+.step{counter-increment:s;border-top:1.5px solid var(--line2);padding-top:22px;position:relative}
+.step::before{content:"0" counter(s);position:absolute;top:-11px;left:0;background:#fff;padding-right:12px;
+  font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--green-d)}
+.step h3{font-size:19px;margin-bottom:9px}
+.step p{font-size:14.2px;color:var(--muted)}
+.step .bar{position:absolute;top:-1.5px;left:0;height:1.5px;background:var(--green);width:0;transition:width .9s ease}
+
+/* dark band */
+.dark{background:radial-gradient(120% 120% at 15% 0%,#12402F 0%,#08211A 55%);color:#DCEFE6;overflow:hidden}
+.dark h2{color:#fff}
+.dark .eyebrow{color:var(--lime)}
+.dark .eyebrow::before{background:var(--lime)}
+.dark .lead{color:#A9C7BA}
+.dark::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(183,241,113,.12) 1px,transparent 1px);background-size:30px 30px;opacity:.5}
+.dark .wrap{position:relative}
+.privacy-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,60px);align-items:center}
+.pcards{display:grid;gap:12px}
+.pcard{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid rgba(183,241,113,.22);border-radius:14px;
+  background:rgba(255,255,255,.04);backdrop-filter:blur(4px)}
+.pcard svg{width:20px;height:20px;color:var(--lime);flex:0 0 auto;margin-top:2px}
+.pcard b{color:#fff;display:block;font-size:15px;margin-bottom:3px}
+.pcard span{font-size:13.5px;color:#A9C7BA}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:44px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,30px);transition:.3s}
+.plan:hover{box-shadow:0 26px 60px -38px rgba(8,33,26,.45);transform:translateY(-3px)}
+.plan.hot{border-color:var(--ink);background:linear-gradient(180deg,#F6FDF9,#fff);position:relative}
+.plan .flag{position:absolute;top:-11px;left:24px;background:var(--lime);color:var(--ink);font-size:10.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:100px}
+.plan h3{font-size:21px;margin-bottom:6px}
+.plan .sub{font-size:13px;color:var(--muted);min-height:58px}
+.plan .price{font-family:var(--disp);font-size:15px;color:var(--green-d);font-weight:600;margin:16px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;font-size:14px}
+.plan li{position:relative;padding-left:20px;color:var(--text)}
+.plan li::before{content:"";position:absolute;left:1px;top:.55em;width:9px;height:5px;border-left:1.6px solid var(--green);border-bottom:1.6px solid var(--green);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto;width:100%}
+
+/* faq */
+.faq-list{border-top:1px solid var(--line);margin-top:34px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:22px 0;
+  font-family:var(--disp);font-weight:500;font-size:clamp(16px,1.7vw,19px);color:var(--ink);transition:.2s}
+.faq-q:hover{color:var(--green-d)}
+.faq-q i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;
+  font-style:normal;font-size:15px;transition:.3s}
+.faq-item.open .faq-q{color:var(--green-d)}
+.faq-item.open .faq-q i{transform:rotate(45deg);border-color:var(--green);color:var(--green-d)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-a p{padding:0 0 22px;color:var(--muted);font-size:15px;max-width:70ch}
+
+/* apply */
+.apply{background:var(--mint);border-block:1px solid var(--line)}
+.apply-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,4vw,58px);align-items:start}
+.apply h2{font-size:clamp(28px,3.6vw,42px);margin:16px 0 16px}
+.apply-aside{display:grid;gap:12px;margin-top:26px}
+.aside-row{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.aside-row svg{width:18px;height:18px;color:var(--green-d);flex:0 0 auto;margin-top:2px}
+.card{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -46px rgba(8,33,26,.5)}
+.prog{display:flex;gap:6px;margin-bottom:6px}
+.prog div{flex:1;height:3px;border-radius:3px;background:var(--mint2);transition:background .3s}
+.prog div.on{background:var(--green2)}
+.fstep{display:none}
+.fstep.on{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 22px}
+.fhead h3{font-size:22px}
+.fhead span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.field{margin-top:16px}
+.field label{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line2);background:#fff;border-radius:12px;padding:13px 14px;
+  font:inherit;font-size:15px;color:var(--ink);transition:.2s;appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(20,184,122,.12)}
+.field textarea{min-height:96px;resize:vertical}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' fill='none' stroke='%235F7C72' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track{display:grid;gap:9px;margin-top:8px}
+.track label{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line2);border-radius:12px;
+  cursor:pointer;transition:.2s;font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--text);margin:0}
+.track label:hover{border-color:var(--green)}
+.track input{appearance:none;width:17px;height:17px;border:1.5px solid var(--line2);border-radius:50%;flex:0 0 auto;margin-top:2px;
+  transition:.2s;position:relative;padding:0}
+.track input:checked{border-color:var(--green2);border-width:5px}
+.track label:has(input:checked){border-color:var(--green);background:#F4FDF8}
+.track b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.track small{color:var(--muted);font-size:12.5px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5}
+.check input{appearance:none;width:18px;height:18px;border:1.5px solid var(--line2);border-radius:5px;flex:0 0 auto;margin-top:1px;transition:.2s;background:#fff;padding:0}
+.check input:checked{background:var(--ink);border-color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3.1 3.1 6.5-6.6' fill='none' stroke='%23B7F171' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:13px}
+.check a{color:var(--green-d);text-decoration:underline}
+.err{font-size:12.5px;color:#B3341F;margin-top:6px;display:none}
+.field.bad input,.field.bad select{border-color:#D9634E}
+.field.bad .err{display:block}
+.fnav{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+.fnav .next{margin-left:auto}
+.sum{border:1px solid var(--line);border-left:3px solid var(--green2);border-radius:12px;padding:16px 18px;background:#F7FDFA;margin-top:16px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14px}
+.sum dt{color:var(--muted);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.sum dd{margin:0;color:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.acts .btn{width:100%}
+.acts .full{grid-column:1/-1}
+.done-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.done-head .ok{width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;flex:0 0 auto;font-size:19px}
+.done-head span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d);font-weight:600}
+.copybox{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;color:var(--muted);white-space:pre-wrap;max-height:180px;overflow:auto}
+
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:36px}
+.ct a,.ct div.cell{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--line);border-radius:16px;transition:.25s;background:#fff}
+.ct a:hover{border-color:var(--green);transform:translateY(-2px)}
+.ct small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ct b{font-size:16.5px;color:var(--ink);font-weight:600}
+.ct span{font-size:13.5px;color:var(--muted)}
+
+/* footer */
+.ft{background:var(--ink);color:#A9C7BA;padding:clamp(44px,6vw,68px) 0 26px;position:relative;overflow:hidden}
+.ft-top{display:grid;grid-template-columns:1.5fr .8fr .8fr 1fr;gap:clamp(20px,3vw,40px)}
+.ft .logo{color:#fff}
+.ft .logo .mark{background:#fff}
+.ft h4{color:#fff;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;font-family:var(--body);font-weight:600}
+.ft a{display:block;font-size:14px;color:#A9C7BA;padding:4px 0;transition:.2s}
+.ft a:hover{color:var(--lime)}
+.ft a.logo{display:flex;align-items:center;gap:11px;padding:0}
+.ft p{font-size:13.5px;margin-top:14px;max-width:32ch;color:#8FB0A2}
+.ft-bot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:clamp(30px,4vw,48px);padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#7FA294}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){
+  .nav,.hdr .btn.desk,.lang.desk{display:none}
+  .burger{display:flex}
+  .hdr .lang.mob{display:flex;margin-left:auto}
+  .hero-grid,.split,.privacy-grid,.apply-grid{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .match{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr}
+  .cmp-table{grid-template-columns:1fr}
+  .cmp-table .h{display:none}
+  .cmp-table .old::before,.cmp-table .new::before{display:block;content:attr(data-side);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .cmp-table .new::before{color:var(--green-d)}
+  .cmp-table .row{background:#fff;border-bottom:0;padding-bottom:4px}
+  .cmp-table>div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ct{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  body{font-size:16px}
+  .hero{padding-top:104px}
+  .two,.acts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .panel{padding:14px;border-radius:18px}
+  .ft-top{grid-template-columns:1fr}
+  .sec{padding:56px 0}
+  .logo small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l4.6 7.2L12 21 7.4 10.2z" fill="#B7F171"/></svg></span>
+      <span>PILOT<small>AdTech by CoinX Media</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#platforma" data-t="nav.platform">Platforma</a>
+      <a href="#dual" data-t="nav.dual">Dual-Engine</a>
+      <a href="#jak" data-t="nav.how">Jak działa</a>
+      <a href="#model" data-t="nav.model">Model</a>
+      <a href="#faq" data-t="nav.faq">FAQ</a>
+    </nav>
+    <div class="lang desk">
+      <button data-lang="pl" class="on">PL</button><button data-lang="en">EN</button>
+    </div>
+    <a class="btn btn-p desk" href="#aplikacja" data-t="cta.apply">Zgłoś się na PILOT</a>
+    <div class="lang mob">
+      <button data-lang="pl" class="on">PL</button><button data-lang="en">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <a href="#platforma" data-close>Platforma <i>01</i></a>
+  <a href="#dual" data-close>Dual-Engine <i>02</i></a>
+  <a href="#jak" data-close>Jak działa <i>03</i></a>
+  <a href="#model" data-close>Model <i>04</i></a>
+  <a href="#faq" data-close>FAQ <i>05</i></a>
+  <div class="mcta">
+    <a class="btn btn-p" href="#aplikacja" data-close data-t="cta.apply">Zgłoś się na PILOT</a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-t="hero.eyebrow">Cookieless audience infrastructure</div>
+      <h1 data-t="hero.h1">Pilotujesz kampanie.<br><span>My pilotujemy wyniki.</span></h1>
+      <p class="lead" data-t="hero.lead">PILOT AdTech to licencja na infrastrukturę grafu bez cookies. Wdrażasz piksel lub integrację serwerową S2S, my dopasowujemy kontekst Twojego sklepu do profili gospodarstw domowych i uruchamiamy automatyczny re-engagement. Twoje dane zostają u Ciebie.</p>
+      <div class="hero-act">
+        <a class="btn btn-p" href="#aplikacja" data-t="hero.cta1">Zgłoś się na 30-dniowy PILOT</a>
+        <a class="btn btn-g" href="#jak" data-t="hero.cta2">Jak to działa</a>
+      </div>
+      <div class="hero-meta">
+        <span><i></i>Pixel + S2S</span>
+        <span><i></i><span data-t="hero.m1">Bez cookies stron trzecich</span></span>
+        <span><i></i><span data-t="hero.m2">Dane first-party u Ciebie</span></span>
+      </div>
+    </div>
+
+    <div class="panel" aria-hidden="true">
+      <div class="panel-top"><b>PILOT CORE</b><span class="live"><i></i><span data-t="panel.live">Dopasowanie w czasie rzeczywistym</span></span></div>
+      <div class="flow" id="flow">
+        <div class="fnode act"><span class="dot">01</span><span><b data-t="flow.a">Twój sklep</b><small data-t="flow.a1">Piksel + endpoint S2S</small></span></div>
+        <div class="fnode"><span class="dot">02</span><span><b data-t="flow.b">Kontekst i struktura URL</b><small data-t="flow.b1">Kategorie, produkty, sygnał intencji</small></span></div>
+        <div class="fnode"><span class="dot">03</span><span><b data-t="flow.c">PILOT Household Graph</b><small data-t="flow.c1">Profile gospodarstw w Twojej kategorii</small></span></div>
+        <div class="fnode"><span class="dot">04</span><span><b data-t="flow.d">Re-engagement</b><small data-t="flow.d1">Powiadomienia i dostarczenie ruchu</small></span></div>
+      </div>
+      <div class="panel-foot">
+        <span class="chipset"><span>cookieless</span><span>S2S</span><span>match rate</span></span>
+        <span><b data-t="panel.f1">100%</b> <span data-t="panel.f2">rozliczenia za wynik w pilocie</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>CoinX Media</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><span data-t="strip.a">Bez przekazywania bazy klientów</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18"/></svg><span data-t="strip.b">Integracja serwerowa S2S</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span data-t="strip.c">Rozliczenie za wynik</span></span>
+  </div>
+</div>
+
+<!-- PLATFORM / COMPARISON -->
+<section class="sec cmp" id="platforma">
+  <div class="wrap">
+    <div class="cmp-head">
+      <div class="sec-head" style="max-width:620px">
+        <div class="eyebrow" data-t="cmp.eyebrow">Nowa rozmowa z reklamodawcą</div>
+        <h2 data-t="cmp.h2">Nie jesteśmy siecią afiliacyjną. Licencjonujemy infrastrukturę.</h2>
+        <p data-t="cmp.p">Sieć afiliacyjna daje link i czeka na ruch. Platforma SaaS daje dostęp do warstwy dopasowania, w której kampanie są Twoje — razem z danymi, integracją i codzienną kontrolą.</p>
+      </div>
+      <div class="seg" id="cmpSeg">
+        <button data-pick="new" class="on" data-t="cmp.seg1">PILOT AdTech</button>
+        <button data-pick="old" data-t="cmp.seg2">Stary model</button>
+      </div>
+    </div>
+
+    <div class="cmp-table pick-new" id="cmpTable">
+      <div class="h" style="background:var(--mint)"></div>
+      <div class="h" data-t="cmp.col1">Sieć afiliacyjna</div>
+      <div class="h" data-t="cmp.col2">PILOT AdTech</div>
+
+      <div class="row" data-t="cmp.r1">Pozycjonowanie</div>
+      <div class="old" data-t="cmp.r1a">Sprzedajemy retargeting i web push w modelu CPA.</div>
+      <div class="new" data-t="cmp.r1b">Licencjonujesz platformę zaangażowania bez cookies.</div>
+
+      <div class="row" data-t="cmp.r2">Integracja</div>
+      <div class="old" data-t="cmp.r2a">Dodajesz nasz link do panelu sieci.</div>
+      <div class="new" data-t="cmp.r2b">Wdrażasz bezpośrednią integrację S2S / API.</div>
+
+      <div class="row" data-t="cmp.r3">Dane</div>
+      <div class="old" data-t="cmp.r3a">Sieć posiada publiczność, Ty dostajesz kliknięcia.</div>
+      <div class="new" data-t="cmp.r3b">Ty posiadasz swoje segmenty, nasz graf wzbogaca dopasowanie w czasie rzeczywistym.</div>
+
+      <div class="row" data-t="cmp.r4">Rozliczenie</div>
+      <div class="old" data-t="cmp.r4a">Prowizja CPA od sprzedaży.</div>
+      <div class="new" data-t="cmp.r4b">Opłata za platformę plus success fee za konwersję.</div>
+
+      <div class="row" data-t="cmp.r5">Kontrola</div>
+      <div class="old" data-t="cmp.r5a">Raport z zewnętrznego dashboardu.</div>
+      <div class="new" data-t="cmp.r5b">Twój panel, Twoje kampanie, Twój zespół.</div>
+    </div>
+    <p class="cmp-foot" data-t="cmp.foot">Przełącz widok, żeby zobaczyć różnicę w każdym wymiarze.</p>
+  </div>
+</section>
+
+<!-- DUAL ENGINE -->
+<section class="sec" id="dual">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-t="dual.eyebrow">Dual-Engine data matching</div>
+      <h2 data-t="dual.h2">Dwa silniki, jeden system dopasowania.</h2>
+      <p data-t="dual.p">PILOT nie wymaga, żebyś oddawał swoją bazę. Z jednej strony budujesz własne kohorty, z drugiej korzystasz z naszego grafu gospodarstw domowych.</p>
+    </div>
+    <div class="duo-wrap">
+      <div class="duo">
+        <article class="engine rv">
+          <div class="tag"><i>A</i><span data-t="eng1.tag">Brand Direct Stack</span></div>
+          <h3 data-t="eng1.h">Twoje kohorty, Twój panel</h3>
+          <p data-t="eng1.p">Piksel i zdarzenia serwerowe budują segmenty kupujących w Twoim własnym panelu. Kohorty zostają u Ciebie: możesz je wzbogacać i używać ponownie, bez oddawania ich komukolwiek.</p>
+          <ul>
+            <li data-t="eng1.l1">Piksel + serwerowe zdarzenia S2S</li>
+            <li data-t="eng1.l2">Własne kohorty i segmenty kupujących</li>
+            <li data-t="eng1.l3">Historia dopasowań i raporty w panelu</li>
+          </ul>
+        </article>
+        <article class="engine rv">
+          <div class="tag"><i>B</i><span data-t="eng2.tag">PILOT Household Graph</span></div>
+          <h3 data-t="eng2.h">Dopasowanie kontekstu do profili</h3>
+          <p data-t="eng2.p">Mamy rozbudowane profile gospodarstw domowych w głównych kategoriach e-commerce. Po integracji silnik porównuje treść i strukturę URL Twojego sklepu z naszym grafem i wskazuje gospodarstwa najbardziej skłonne do zakupu.</p>
+          <ul>
+            <li data-t="eng2.l1">Dopasowanie po produktach i strukturze URL</li>
+            <li data-t="eng2.l2">Profile w Twojej kategorii, nie „uśredniona” publiczność</li>
+            <li data-t="eng2.l3">Bez cookies stron trzecich i bez danych osobowych</li>
+          </ul>
+        </article>
+      </div>
+      <div class="match">MATCH</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="jak" style="background:var(--mint);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-t="how.eyebrow">Jak to działa</div>
+      <h2 data-t="how.h2">Cztery kroki od piksela do sprzedaży.</h2>
+      <p data-t="how.p">Wdrożenie jest po stronie technicznej krótkie, bo cała praca dopasowania dzieje się po naszej stronie.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step rv"><span class="bar"></span><h3 data-t="st1.h">Integracja</h3><p data-t="st1.p">Wdrażasz piksel i endpoint S2S. Kilka linii kodu albo wsparcie naszego zespołu przy wdrożeniu.</p></div>
+      <div class="step rv"><span class="bar"></span><h3 data-t="st2.h">Skanowanie kontekstu</h3><p data-t="st2.p">Silnik czyta strukturę URL, kategorie i produkty, budując sygnał intencji zakupowej.</p></div>
+      <div class="step rv"><span class="bar"></span><h3 data-t="st3.h">Dopasowanie do grafu</h3><p data-t="st3.p">Twoje sygnały są porównywane z profilami gospodarstw domowych w Twojej kategorii.</p></div>
+      <div class="step rv"><span class="bar"></span><h3 data-t="st4.h">Re-engagement</h3><p data-t="st4.p">Automatyczne powiadomienia i dostarczanie ruchu do gospodarstw najbardziej skłonnych do zakupu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="sec dark">
+  <div class="wrap privacy-grid">
+    <div>
+      <div class="eyebrow" data-t="priv.eyebrow">Zero data exposure</div>
+      <h2 style="font-size:clamp(28px,3.8vw,44px);margin:16px 0 18px" data-t="priv.h">Nie oddajesz danych.<br>My przynosimy swoje.</h2>
+      <p class="lead" data-t="priv.p">Konfiguracja, w której brand oddaje swoją bazę, brzmi ryzykownie i często kończy rozmowę. PILOT działa odwrotnie: wychodzi od Twojej strony, czyta kontekst i dopasowuje go do naszego grafu.</p>
+    </div>
+    <div class="pcards">
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg><div><b data-t="priv.c1">Bez cookies stron trzecich</b><span data-t="priv.c1a">Dopasowanie opiera się na kontekście i grafie, nie na identyfikatorach w przeglądarce.</span></div></div>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg><div><b data-t="priv.c2">Bez przekazywania bazy klientów</b><span data-t="priv.c2a">Nie potrzebujemy Twoich danych osobowych, żeby dopasować ruch do Twojej oferty.</span></div></div>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg><div><b data-t="priv.c3">Segmenty zostają u Ciebie</b><span data-t="priv.c3a">Kohorty zbudowane w panelu są Twoją własnością i możesz ich używać dalej.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-t="model.eyebrow">Model współpracy</div>
+      <h2 data-t="model.h2">Od pilota do pełnego prowadzenia kampanii.</h2>
+      <p data-t="model.p">Zaczynasz od 30 dni rozliczanych za wynik. Potem wybierasz licencję albo szerszą współpracę, w której przejmujemy też zakup mediów.</p>
+    </div>
+    <div class="plans">
+      <article class="plan hot rv">
+        <span class="flag" data-t="plan1.flag">Start</span>
+        <h3 data-t="plan1.h">30-Day PILOT</h3>
+        <p class="sub" data-t="plan1.sub">Rozliczenie w 100% za wynik. Sprawdzasz przyrost sprzedaży i match rate, zanim podpiszesz cokolwiek.</p>
+        <div class="price" data-t="plan1.price">Bez opłaty platformowej na start</div>
+        <ul>
+          <li data-t="plan1.l1">30 dni kampanii rozliczanej za efekt</li>
+          <li data-t="plan1.l2">Piksel i integracja S2S</li>
+          <li data-t="plan1.l3">Raport z pilota: sprzedaż i dopasowanie</li>
+        </ul>
+        <a class="btn btn-p" href="#aplikacja" data-track="pilot" data-t="plan1.cta">Aplikuj na pilota</a>
+      </article>
+      <article class="plan rv">
+        <h3 data-t="plan2.h">Hybrid License</h3>
+        <p class="sub" data-t="plan2.sub">Standardowa umowa po pilocie: dostęp do platformy i warstwy dopasowania w stałej opłacie.</p>
+        <div class="price" data-t="plan2.price">Opłata za platformę + success fee</div>
+        <ul>
+          <li data-t="plan2.l1">Panel, pipeline S2S i dopasowanie grafu</li>
+          <li data-t="plan2.l2">Stała opłata miesięczna</li>
+          <li data-t="plan2.l3">Success fee za konwersję</li>
+        </ul>
+        <a class="btn btn-g" href="#aplikacja" data-track="hybrid" data-t="plan2.cta">Porozmawiajmy o licencji</a>
+      </article>
+      <article class="plan rv">
+        <h3 data-t="plan3.h">Managed Growth</h3>
+        <p class="sub" data-t="plan3.sub">Szerszy zakres: bierzemy na siebie strategię, kreacje, zakup mediów i prowadzenie kampanii.</p>
+        <div class="price" data-t="plan3.price">Wycena indywidualna</div>
+        <ul>
+          <li data-t="plan3.l1">Zakup mediów i budżety po naszej stronie</li>
+          <li data-t="plan3.l2">Strategia, kreacje i optymalizacja</li>
+          <li data-t="plan3.l3">Rozliczenie łączone: prowadzenie + wynik</li>
+        </ul>
+        <a class="btn btn-g" href="#aplikacja" data-track="managed" data-t="plan3.cta">Zapytaj o wycenę</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap split">
+    <div class="sec-head">
+      <div class="eyebrow" data-t="faq.eyebrow">Pytania</div>
+      <h2 data-t="faq.h2">To, co pada na pierwszym spotkaniu.</h2>
+      <p data-t="faq.p">Jeśli czegoś tu brakuje, napisz — odpowiadam konkretnie, bez slajdów.</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-t="f1.q">Czy muszę przekazać Wam swoją bazę klientów?</span><i>+</i></button>
+        <div class="faq-a"><p data-t="f1.a">Nie. PILOT działa odwrotnie: wychodzi od kontekstu Twojej strony i dopasowuje go do naszego grafu. Twoje dane osobowe zostają u Ciebie, a kohorty w panelu są Twoją własnością.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-t="f2.q">Czym jest integracja S2S?</span><i>+</i></button>
+        <div class="faq-a"><p data-t="f2.a">Server-to-server: zdarzenia trafiają do nas z Twojego serwera, a nie z przeglądarki użytkownika. Jest odporniejsza na blokery i daje pełniejszy obraz konwersji niż sam piksel.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-t="f3.q">Jak mierzycie wynik pilota?</span><i>+</i></button>
+        <div class="faq-a"><p data-t="f3.a">Dwiema liczbami: przyrostem sprzedaży i współczynnikiem dopasowania (match rate). Rozliczenie pilota jest w 100% za wynik, więc te liczby muszą się obronić.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-t="f4.q">Ile trwa wdrożenie?</span><i>+</i></button>
+        <div class="faq-a"><p data-t="f4.a">Piksel wdraża się w godzinę. Endpoint S2S zwykle w kilka dni roboczych, zależnie od tego, jak wygląda Twój stack i kto ma dostęp do backendu.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-t="f5.q">Czy możecie też kupować media za nas?</span><i>+</i></button>
+        <div class="faq-a"><p data-t="f5.a">Tak. W wariancie Managed Growth przejmujemy zakup mediów, strategię i prowadzenie kampanii, a rozliczenie jest łączone: opłata za prowadzenie plus wynik.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="sec apply" id="aplikacja">
+  <div class="wrap apply-grid">
+    <div>
+      <div class="eyebrow" data-t="apply.eyebrow">Aplikacja</div>
+      <h2 data-t="apply.h2">Zgłoś sklep do 30-dniowego PILOT-a.</h2>
+      <p class="lead" data-t="apply.p">Trzy kroki: firma i sklep, skala i cel, kontakt. Odpowiadamy w ciągu jednego dnia roboczego, a wdrożenie umawiamy na konkretny termin.</p>
+      <div class="apply-aside">
+        <div class="aside-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-t="apply.a1">Bez opłaty platformowej w pilocie</span></div>
+        <div class="aside-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-t="apply.a2">Rozliczenie w 100% za wynik</span></div>
+        <div class="aside-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-t="apply.a3">Wdrażamy razem z Twoim zespołem technicznym</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prog" id="prog"><div class="on"></div><div></div><div></div></div>
+
+      <div class="fstep on" data-step="1">
+        <div class="fhead"><h3 data-t="form.s1">Firma i sklep</h3><span data-t="form.step">Krok 1 / 3</span></div>
+        <div class="field" id="f-company">
+          <label data-t="form.company">Nazwa firmy</label>
+          <input type="text" id="in-company" autocomplete="organization" placeholder="np. Nordica Home">
+          <div class="err" data-t="form.errCompany">Podaj nazwę firmy.</div>
+        </div>
+        <div class="field" id="f-url">
+          <label data-t="form.url">Adres sklepu</label>
+          <input type="text" id="in-url" inputmode="url" placeholder="twojsklep.pl">
+          <div class="err" data-t="form.errUrl">Podaj adres strony.</div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label data-t="form.cat">Kategoria</label>
+            <select id="in-cat">
+              <option value="" data-t="form.cat0">Wybierz</option>
+              <option data-t="form.cat1">Moda i odzież</option>
+              <option data-t="form.cat2">Uroda i zdrowie</option>
+              <option data-t="form.cat3">Dom i wnętrza</option>
+              <option data-t="form.cat4">Elektronika</option>
+              <option data-t="form.cat5">Dziecko</option>
+              <option data-t="form.cat6">Sport i outdoor</option>
+              <option data-t="form.cat7">Inna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-t="form.market">Rynki sprzedaży</label>
+            <select id="in-market">
+              <option value="" data-t="form.market0">Wybierz</option>
+              <option data-t="form.m1">Polska</option>
+              <option data-t="form.m2">Polska i UE</option>
+              <option data-t="form.m3">UE</option>
+              <option data-t="form.m4">Poza UE</option>
+            </select>
+          </div>
+        </div>
+        <div class="fnav"><button class="btn btn-p next" data-go="2"><span data-t="form.next">Dalej</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+
+      <div class="fstep" data-step="2">
+        <div class="fhead"><h3 data-t="form.s2">Skala i cel</h3><span data-t="form.step2">Krok 2 / 3</span></div>
+        <div class="field">
+          <label data-t="form.scale">Miesięczne zamówienia</label>
+          <select id="in-scale">
+            <option value="" data-t="form.scale0">Wybierz</option>
+            <option>do 500</option><option>500 – 2 000</option><option>2 000 – 10 000</option><option>powyżej 10 000</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-t="form.goal">Co chcesz poprawić (możesz zaznaczyć kilka)</label>
+          <div class="track" id="goals">
+            <label><input type="checkbox" value="re-engagement"><span><b data-t="form.g1">Re-engagement</b><small data-t="form.g1a">Odzyskiwanie porzuconych koszyków i powracających kupujących</small></span></label>
+            <label><input type="checkbox" value="new"><span><b data-t="form.g2">Nowi klienci</b><small data-t="form.g2a">Docieranie do gospodarstw o wysokiej intencji</small></span></label>
+            <label><input type="checkbox" value="media"><span><b data-t="form.g3">Zakup mediów</b><small data-t="form.g3a">Budżety i prowadzenie kampanii po Waszej stronie</small></span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label data-t="form.track">Wariant współpracy</label>
+          <div class="track" id="tracks">
+            <label><input type="radio" name="track" value="pilot" checked><span><b>30-Day PILOT</b><small data-t="form.t1">Rozliczenie za wynik, bez opłaty platformowej</small></span></label>
+            <label><input type="radio" name="track" value="hybrid"><span><b>Hybrid License</b><small data-t="form.t2">Opłata za platformę + success fee</small></span></label>
+            <label><input type="radio" name="track" value="managed"><span><b>Managed Growth</b><small data-t="form.t3">Szerszy zakres i zakup mediów</small></span></label>
+          </div>
+        </div>
+        <div class="fnav"><button class="btn btn-g" data-go="1" data-t="form.back">Wstecz</button>
+          <button class="btn btn-p next" data-go="3"><span data-t="form.next">Dalej</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+
+      <div class="fstep" data-step="3">
+        <div class="fhead"><h3 data-t="form.s3">Kontakt</h3><span data-t="form.step3">Krok 3 / 3</span></div>
+        <div class="two">
+          <div class="field" id="f-name">
+            <label data-t="form.name">Imię i nazwisko</label><input type="text" id="in-name" autocomplete="name">
+            <div class="err" data-t="form.errName">Podaj imię.</div>
+          </div>
+          <div class="field" id="f-mail">
+            <label data-t="form.mail">E-mail służbowy</label><input type="email" id="in-mail" autocomplete="email">
+            <div class="err" data-t="form.errMail">Podaj poprawny e-mail.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label data-t="form.phone">Telefon (opcjonalnie)</label><input type="tel" id="in-phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label data-t="form.note">Co warto wiedzieć przed rozmową (opcjonalnie)</label>
+          <textarea id="in-note"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="in-rodo">
+          <span data-t="form.rodo">Zgadzam się na kontakt w sprawie aplikacji i przetwarzanie danych w tym celu.</span>
+        </label>
+        <div class="err" id="err-rodo" style="margin-top:6px" data-t="form.errRodo">Zaznacz zgodę, żeby przejść dalej.</div>
+        <div class="fnav"><button class="btn btn-g" data-go="2" data-t="form.back">Wstecz</button>
+          <button class="btn btn-p next" id="toSum"><span data-t="form.sum">Podsumowanie</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+
+      <div class="fstep" data-step="4">
+        <div class="done-head"><div class="ok">✓</div><div><span data-t="done.tag">Gotowe</span><h3 data-t="done.h" style="font-size:22px">Aplikacja gotowa</h3></div></div>
+        <p style="color:var(--muted);font-size:14.5px" data-t="done.p">Wyślij ją jednym z przycisków — treść wypełni się automatycznie.</p>
+        <div class="sum"><dl id="sumList"></dl></div>
+        <div class="acts">
+          <a class="btn btn-p full" id="actMail" href="#">E-mail</a>
+          <button class="btn btn-g" id="actCopy" data-t="done.copy">Kopiuj treść</button>
+          <a class="btn btn-g" id="actWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="copybox" id="copyBox" hidden></div>
+        <div class="fnav"><button class="btn btn-g" data-go="3" data-t="form.back">Wstecz</button><a class="btn btn-g" href="#top" data-t="done.top">Do góry</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="kontakt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-t="ct.eyebrow">Kontakt</div>
+      <h2 data-t="ct.h2">Zacznijmy od jednej rozmowy.</h2>
+      <p data-t="ct.p">Napisz, zadzwoń albo wyślij aplikację. Na pierwsze pytania odpowiadam bez prezentacji.</p>
+    </div>
+    <div class="ct">
+      <a href="mailto:hello@pilotadtech.com"><small data-t="ct.mail">E-mail</small><b>hello@pilotadtech.com</b><span data-t="ct.mail2">Odpowiedź w ciągu dnia roboczego</span></a>
+      <a href="#aplikacja"><small data-t="ct.apply">Aplikacja</small><b data-t="ct.apply2">30-Day PILOT</b><span data-t="ct.apply3">Formularz w trzech krokach</span></a>
+      <div class="cell"><small data-t="ct.co">Spółka</small><b>CoinX Media</b><span data-t="ct.co2">PILOT AdTech · pilotadtech.com</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:10px">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l4.6 7.2L12 21 7.4 10.2z" fill="#14B87A"/></svg></span>
+          <span style="color:#fff">PILOT<small style="color:#7FA294">AdTech by CoinX Media</small></span>
+        </a>
+        <p data-t="ft.p">Cookieless audience infrastructure dla marek D2C. Licencja, integracja S2S i dopasowanie do grafu gospodarstw domowych.</p>
+      </div>
+      <div>
+        <h4 data-t="ft.product">Produkt</h4>
+        <a href="#dual" data-t="ft.l1">Dual-Engine</a>
+        <a href="#jak" data-t="ft.l2">Jak działa</a>
+        <a href="#model" data-t="ft.l3">Model współpracy</a>
+      </div>
+      <div>
+        <h4 data-t="ft.start">Start</h4>
+        <a href="#aplikacja" data-t="ft.l4">30-Day PILOT</a>
+        <a href="#aplikacja" data-t="ft.l5">Hybrid License</a>
+        <a href="#aplikacja" data-t="ft.l6">Managed Growth</a>
+      </div>
+      <div>
+        <h4 data-t="ft.contact">Kontakt</h4>
+        <a href="mailto:hello@pilotadtech.com">hello@pilotadtech.com</a>
+        <a href="#faq" data-t="ft.l7">FAQ</a>
+        <a href="#top" data-t="ft.l8">Początek strony</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© <span id="yr">2026</span> CoinX Media · PILOT AdTech</span>
+      <span data-t="ft.rights">Wszystkie prawa zastrzeżone</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var CFG = {
+    email: "hello@pilotadtech.com",
+    phone: "",
+    formEndpoint: ""
+  };
+
+  /* ---------- i18n ---------- */
+  var EN = {
+    "nav.platform":"Platform","nav.dual":"Dual-Engine","nav.how":"How it works","nav.model":"Model","nav.faq":"FAQ",
+    "cta.apply":"Apply for PILOT",
+    "hero.eyebrow":"Cookieless audience infrastructure",
+    "hero.h1":"You pilot the campaigns.<br><span>We pilot the results.</span>",
+    "hero.lead":"PILOT AdTech licenses you the infrastructure of a cookieless graph. You deploy a pixel or a server-to-server integration, we map your store context against household profiles and trigger automated re-engagement. Your data stays with you.",
+    "hero.cta1":"Apply for the 30-day PILOT","hero.cta2":"See how it works",
+    "hero.m1":"No third-party cookies","hero.m2":"First-party data stays yours",
+    "panel.live":"Real-time matching",
+    "flow.a":"Your store","flow.a1":"Pixel + S2S endpoint",
+    "flow.b":"Context and URL structure","flow.b1":"Categories, products, intent signal",
+    "flow.c":"PILOT Household Graph","flow.c1":"Household profiles in your category",
+    "flow.d":"Re-engagement","flow.d1":"Notifications and traffic delivery",
+    "panel.f1":"100%","panel.f2":"performance-settled in the pilot",
+    "strip.a":"No customer base handover","strip.b":"Server-to-server integration","strip.c":"Performance settlement",
+    "cmp.eyebrow":"A different conversation with advertisers",
+    "cmp.h2":"We are not an affiliate network. We license infrastructure.",
+    "cmp.p":"An affiliate network hands over a link and waits for traffic. A SaaS platform gives you the matching layer, with campaigns that are yours: the data, the integration and the day-to-day control.",
+    "cmp.seg1":"PILOT AdTech","cmp.seg2":"Old model",
+    "cmp.col1":"Affiliate network","cmp.col2":"PILOT AdTech",
+    "cmp.r1":"Positioning","cmp.r1a":"We sell retargeting and web push on a CPA basis.","cmp.r1b":"You license a cookieless engagement platform.",
+    "cmp.r2":"Integration","cmp.r2a":"You add our link to your network dashboard.","cmp.r2b":"You deploy a direct S2S / API integration.",
+    "cmp.r3":"Data","cmp.r3a":"The network owns the audience, you get clicks.","cmp.r3b":"You own your segments, our graph enriches matching in real time.",
+    "cmp.r4":"Billing","cmp.r4a":"A CPA commission on sales.","cmp.r4b":"Platform fee plus a performance success fee.",
+    "cmp.r5":"Control","cmp.r5a":"Reporting from an external dashboard.","cmp.r5b":"Your dashboard, your campaigns, your team.",
+    "cmp.foot":"Switch the view to see the difference in every dimension.",
+    "dual.eyebrow":"Dual-Engine data matching",
+    "dual.h2":"Two engines, one matching system.",
+    "dual.p":"PILOT does not ask you to hand over your customer base. On one side you build your own cohorts, on the other you use our household graph.",
+    "eng1.tag":"Brand Direct Stack","eng1.h":"Your cohorts, your dashboard",
+    "eng1.p":"The pixel and server events build buyer segments inside your own dashboard. The cohorts stay with you: enrich them and use them again without handing them to anyone.",
+    "eng1.l1":"Pixel + server-side S2S events","eng1.l2":"Your own cohorts and buyer segments","eng1.l3":"Match history and reporting in the dashboard",
+    "eng2.tag":"PILOT Household Graph","eng2.h":"Context matched to profiles",
+    "eng2.p":"We maintain extensive household profiles across major e-commerce categories. After integration the engine compares your store content and URL structure with our graph and points to the households most likely to buy.",
+    "eng2.l1":"Matching by products and URL structure","eng2.l2":"Profiles in your category, not an averaged audience","eng2.l3":"No third-party cookies and no personal data",
+    "how.eyebrow":"How it works","how.h2":"Four steps from pixel to sale.",
+    "how.p":"The technical rollout is short, because the matching work happens on our side.",
+    "st1.h":"Integration","st1.p":"You deploy the pixel and the S2S endpoint. A few lines of code, or our team supports the rollout.",
+    "st2.h":"Context scan","st2.p":"The engine reads URL structure, categories and products to build a purchase-intent signal.",
+    "st3.h":"Graph matching","st3.p":"Your signals are compared against household profiles in your category.",
+    "st4.h":"Re-engagement","st4.p":"Automated notifications and traffic delivered to the households most ready to buy.",
+    "priv.eyebrow":"Zero data exposure","priv.h":"You don't hand over data.<br>We bring ours.",
+    "priv.p":"A setup where the brand gives away its database sounds risky and often ends the conversation. PILOT works outward: it starts from your site, reads the context and matches it against our graph.",
+    "priv.c1":"No third-party cookies","priv.c1a":"Matching is based on context and the graph, not on browser identifiers.",
+    "priv.c2":"No customer base handover","priv.c2a":"We do not need your personal data to match traffic to your offer.",
+    "priv.c3":"Segments stay yours","priv.c3a":"Cohorts built in the dashboard are your property and you can keep using them.",
+    "model.eyebrow":"Commercial model","model.h2":"From a pilot to full campaign management.",
+    "model.p":"You start with 30 days settled on performance. Then you choose a licence or a wider engagement where we also buy the media.",
+    "plan1.flag":"Start","plan1.h":"30-Day PILOT",
+    "plan1.sub":"100% performance-settled. You validate incremental sales and match rate before signing anything.",
+    "plan1.price":"No platform fee to start",
+    "plan1.l1":"30 days of performance-settled campaigns","plan1.l2":"Pixel and S2S integration","plan1.l3":"Pilot report: sales and match rate",
+    "plan1.cta":"Apply for the pilot",
+    "plan2.h":"Hybrid License","plan2.sub":"The standard contract after the pilot: access to the platform and the matching layer for a fixed fee.",
+    "plan2.price":"Platform fee + success fee",
+    "plan2.l1":"Dashboard, S2S pipeline and graph matching","plan2.l2":"Fixed monthly platform fee","plan2.l3":"Success fee per conversion",
+    "plan2.cta":"Talk about the licence",
+    "plan3.h":"Managed Growth","plan3.sub":"Wider scope: we take over strategy, creative, media buying and campaign management.",
+    "plan3.price":"Individual quote",
+    "plan3.l1":"Media buying and budgets on our side","plan3.l2":"Strategy, creative and optimisation","plan3.l3":"Combined billing: management + performance",
+    "plan3.cta":"Ask for a quote",
+    "faq.eyebrow":"Questions","faq.h2":"What comes up on the first call.",
+    "faq.p":"If something is missing here, write to us. You get a direct answer, no slide deck.",
+    "f1.q":"Do we have to hand over our customer base?",
+    "f1.a":"No. PILOT works outward: it starts from your site context and matches it to our graph. Your personal data stays with you, and the cohorts in the dashboard are yours.",
+    "f2.q":"What is the S2S integration?",
+    "f2.a":"Server-to-server: events reach us from your server instead of the user's browser. It is more resilient to blockers and gives a fuller picture of conversions than the pixel alone.",
+    "f3.q":"How do you measure the pilot?",
+    "f3.a":"With two numbers: incremental sales and the match rate. The pilot is 100% performance-settled, so those numbers have to hold up.",
+    "f4.q":"How long does the rollout take?",
+    "f4.a":"The pixel is an hour of work. The S2S endpoint usually takes a few business days, depending on your stack and who has backend access.",
+    "f5.q":"Can you also buy media for us?",
+    "f5.a":"Yes. In the Managed Growth track we take over media buying, strategy and campaign management, with combined billing: management fee plus performance.",
+    "apply.eyebrow":"Application","apply.h2":"Put your store into the 30-day PILOT.",
+    "apply.p":"Three steps: company and store, scale and goal, contact. We reply within one business day and book the rollout for a specific date.",
+    "apply.a1":"No platform fee during the pilot","apply.a2":"100% performance-settled","apply.a3":"We roll out together with your technical team",
+    "form.s1":"Company and store","form.step":"Step 1 / 3","form.step2":"Step 2 / 3","form.step3":"Step 3 / 3",
+    "form.company":"Company name","form.errCompany":"Please enter the company name.",
+    "form.url":"Store address","form.errUrl":"Please enter the website address.",
+    "form.cat":"Category","form.cat0":"Select","form.cat1":"Fashion","form.cat2":"Beauty and health","form.cat3":"Home and interior","form.cat4":"Electronics","form.cat5":"Kids","form.cat6":"Sport and outdoor","form.cat7":"Other",
+    "form.market":"Markets","form.market0":"Select","form.m1":"Poland","form.m2":"Poland and EU","form.m3":"EU","form.m4":"Outside the EU",
+    "form.next":"Next","form.back":"Back",
+    "form.s2":"Scale and goal","form.scale":"Monthly orders","form.scale0":"Select",
+    "form.goal":"What do you want to improve (pick any)",
+    "form.g1":"Re-engagement","form.g1a":"Recovering abandoned carts and returning buyers",
+    "form.g2":"New customers","form.g2a":"Reaching high-intent households",
+    "form.g3":"Media buying","form.g3a":"Budgets and campaign management on your side",
+    "form.track":"Engagement model",
+    "form.t1":"Performance-settled, no platform fee","form.t2":"Platform fee + success fee","form.t3":"Wider scope and media buying",
+    "form.s3":"Contact","form.name":"Full name","form.errName":"Please enter your name.",
+    "form.mail":"Work e-mail","form.errMail":"Please enter a valid e-mail.","form.phone":"Phone (optional)",
+    "form.note":"Anything we should know before the call (optional)",
+    "form.rodo":"I agree to be contacted about this application and to my data being processed for that purpose.",
+    "form.errRodo":"Please tick the consent to continue.","form.sum":"Summary",
+    "done.tag":"Ready","done.h":"Application ready",
+    "done.p":"Send it with one of the buttons: the content fills in automatically.",
+    "done.copy":"Copy the text","done.top":"Back to top",
+    "ct.eyebrow":"Contact","ct.h2":"Let's start with one conversation.",
+    "ct.p":"Write, call or send the application. The first questions get answered without a deck.",
+    "ct.mail":"E-mail","ct.mail2":"Reply within one business day",
+    "ct.apply":"Application","ct.apply2":"30-Day PILOT","ct.apply3":"A three-step form",
+    "ct.co":"Company","ct.co2":"PILOT AdTech · pilotadtech.com",
+    "ft.p":"Cookieless audience infrastructure for D2C brands. Licence, S2S integration and household graph matching.",
+    "ft.product":"Product","ft.start":"Start","ft.contact":"Contact",
+    "ft.l1":"Dual-Engine","ft.l2":"How it works","ft.l3":"Commercial model","ft.l4":"30-Day PILOT","ft.l5":"Hybrid License","ft.l6":"Managed Growth","ft.l7":"FAQ","ft.l8":"Top of page",
+    "ft.rights":"All rights reserved"
+  };
+  var PL = {};
+  document.querySelectorAll("[data-t]").forEach(function(el){
+    if(!(el.dataset.t in PL)) PL[el.dataset.t] = el.innerHTML;
+  });
+  var DICT = { pl: PL, en: EN };
+  var qlang = null;
+try { qlang = new URLSearchParams(location.search).get("lang"); } catch(e) {}
+  var lang = (qlang === "en" || qlang === "pl") ? qlang : (localStorage.getItem("pilot_lang") || ((navigator.language||"pl").slice(0,2)==="en" ? "en" : "pl"));
+  function applyLang(l){
+    lang = l;
+    var d = DICT[l] || PL;
+    document.querySelectorAll("[data-t]").forEach(function(el){
+      var k = el.dataset.t, v = d[k] || PL[k];
+      if(v !== undefined) el.innerHTML = v;
+    });
+    document.documentElement.lang = l;
+    var sideOld = l === "en" ? "Affiliate network" : "Sieć afiliacyjna";
+    var sideNew = l === "en" ? "PILOT AdTech" : "PILOT AdTech";
+    document.querySelectorAll(".cmp-table .old").forEach(function(el){ el.setAttribute("data-side", sideOld); });
+    document.querySelectorAll(".cmp-table .new").forEach(function(el){ el.setAttribute("data-side", sideNew); });
+    localStorage.setItem("pilot_lang", l);
+    document.querySelectorAll("[data-lang]").forEach(function(b){ b.classList.toggle("on", b.dataset.lang === l); });
+    if(state && state.step === 4) buildSummary();
+  }
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.dataset.lang); });
+  });
+  applyLang(lang);
+
+  /* ---------- header / menu ---------- */
+  var hdr = document.getElementById("hdr"), burger = document.getElementById("burger"), mnav = document.getElementById("mnav");
+  function onScroll(){ hdr.classList.toggle("on", window.scrollY > 20); }
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+  burger.addEventListener("click", function(){
+    var open = mnav.classList.toggle("open");
+    burger.classList.toggle("on", open);
+    document.body.classList.toggle("lock", open);
+  });
+  mnav.querySelectorAll("[data-close]").forEach(function(a){
+    a.addEventListener("click", function(){
+      mnav.classList.remove("open"); burger.classList.remove("on"); document.body.classList.remove("lock");
+    });
+  });
+
+  /* ---------- reveal ---------- */
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.14, rootMargin:"0px 0px -40px 0px"});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add("in"); });
+
+  /* ---------- hero flow animation ---------- */
+  var nodes = document.querySelectorAll("#flow .fnode"), ni = 0, flowTimer = null;
+  function stepFlow(){
+    nodes.forEach(function(n){ n.classList.remove("act"); });
+    nodes[ni % nodes.length].classList.add("act");
+    ni++;
+  }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && nodes.length){
+    stepFlow();
+    flowTimer = setInterval(stepFlow, 1700);
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden){ clearInterval(flowTimer); } else { flowTimer = setInterval(stepFlow, 1700); }
+    });
+  }
+
+  /* ---------- comparison toggle ---------- */
+  var cmpSeg = document.getElementById("cmpSeg"), cmpTable = document.getElementById("cmpTable");
+  cmpSeg.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-pick]"); if(!b) return;
+    cmpSeg.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    cmpTable.classList.toggle("pick-new", b.dataset.pick === "new");
+    cmpTable.classList.toggle("pick-old", b.dataset.pick === "old");
+  });
+
+  /* ---------- steps progress ---------- */
+  var stepsBox = document.getElementById("steps");
+  if ("IntersectionObserver" in window && stepsBox){
+    var sio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.querySelectorAll(".bar").forEach(function(b,i){ setTimeout(function(){ b.style.width = "100%"; }, 120*i); });
+          sio.unobserve(e.target);
+        }
+      });
+    }, {threshold:.2});
+    sio.observe(stepsBox);
+  }
+
+  /* ---------- faq ---------- */
+  document.querySelectorAll(".faq-q").forEach(function(q){
+    q.addEventListener("click", function(){
+      var item = q.parentElement, a = item.querySelector(".faq-a"), open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open"); o.querySelector(".faq-a").style.maxHeight = "0px";
+        o.querySelector(".faq-q").setAttribute("aria-expanded","false");
+      });
+      if(!open){ item.classList.add("open"); a.style.maxHeight = a.scrollHeight + "px"; q.setAttribute("aria-expanded","true"); }
+    });
+  });
+
+  /* ---------- form ---------- */
+  var state = { step:1, company:"", url:"", cat:"", market:"", scale:"", goals:[], track:"pilot", name:"", mail:"", phone:"", note:"" };
+  var fsteps = document.querySelectorAll(".fstep"), prog = document.querySelectorAll("#prog div");
+
+  function go(n){
+    state.step = n;
+    fsteps.forEach(function(s){ s.classList.toggle("on", +s.dataset.step === n); });
+    prog.forEach(function(p,i){ p.classList.toggle("on", i < n); });
+    if(n === 4) buildSummary();
+    var card = document.querySelector(".card");
+    if(n > 1 && card.getBoundingClientRect().top < 0) card.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function bad(id,on){ var el=document.getElementById(id); if(el) el.classList.toggle("bad", !!on); }
+
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = +b.dataset.go;
+      if(n === 2){
+        var ok = true;
+        state.company = document.getElementById("in-company").value.trim();
+        state.url = document.getElementById("in-url").value.trim();
+        state.cat = document.getElementById("in-cat").value;
+        state.market = document.getElementById("in-market").value;
+        bad("f-company", state.company.length < 2); if(state.company.length < 2) ok = false;
+        bad("f-url", state.url.length < 4); if(state.url.length < 4) ok = false;
+        if(!ok) return;
+      }
+      go(n);
+    });
+  });
+
+  document.getElementById("toSum").addEventListener("click", function(){
+    var ok = true;
+    state.name = document.getElementById("in-name").value.trim();
+    state.mail = document.getElementById("in-mail").value.trim();
+    state.phone = document.getElementById("in-phone").value.trim();
+    state.note = document.getElementById("in-note").value.trim();
+    state.scale = document.getElementById("in-scale").value;
+    state.goals = [].slice.call(document.querySelectorAll("#goals input:checked")).map(function(i){ return i.value; });
+    var tr = document.querySelector("#tracks input:checked"); state.track = tr ? tr.value : "pilot";
+    bad("f-name", state.name.length < 2); if(state.name.length < 2) ok = false;
+    var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.mail);
+    bad("f-mail", !mailOk); if(!mailOk) ok = false;
+    var rodo = document.getElementById("in-rodo"), re = document.getElementById("err-rodo");
+    if(!rodo.checked){ re.style.display = "block"; ok = false; } else re.style.display = "none";
+    if(!ok) return;
+    go(4);
+  });
+
+  var TRACK_LABEL = { pilot:"30-Day PILOT", hybrid:"Hybrid License", managed:"Managed Growth" };
+  var GOAL_LABEL = {
+    pl: { "re-engagement":"Re-engagement", "new":"Nowi klienci", "media":"Zakup mediów" },
+    en: { "re-engagement":"Re-engagement", "new":"New customers", "media":"Media buying" }
+  };
+  function buildSummary(){
+    if(!state.company) return;
+    var gl = GOAL_LABEL[lang] || GOAL_LABEL.pl;
+    function sel(id, fallback){
+      var el = document.getElementById(id);
+      return (el && el.selectedIndex > 0) ? el.selectedOptions[0].textContent : (fallback || "—");
+    }
+    var rows = [
+      [lang==="en"?"Company":"Firma", state.company],
+      [lang==="en"?"Store":"Sklep", state.url],
+      [lang==="en"?"Category":"Kategoria", sel("in-cat", state.cat)],
+      [lang==="en"?"Markets":"Rynki", sel("in-market", state.market)],
+      [lang==="en"?"Monthly orders":"Zamówienia", sel("in-scale", state.scale)],
+      [lang==="en"?"Goals":"Cele", state.goals.length ? state.goals.map(function(g){ return gl[g] || g; }).join(", ") : "—"],
+      [lang==="en"?"Model":"Model", TRACK_LABEL[state.track] || state.track],
+      [lang==="en"?"Contact":"Kontakt", state.name + " · " + state.mail + (state.phone ? " · " + state.phone : "")],
+      [lang==="en"?"Note":"Uwagi", state.note || "—"]
+    ];
+    document.getElementById("sumList").innerHTML = rows.map(function(r){
+      return "<dt>" + r[0] + "</dt><dd>" + String(r[1]).replace(/</g,"&lt;") + "</dd>";
+    }).join("");
+    var head = (lang==="en" ? "PILOT AdTech application" : "Aplikacja PILOT AdTech") + "\n\n";
+    var txt = head + rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n");
+    document.getElementById("copyBox").textContent = txt;
+    var subject = (lang==="en" ? "PILOT application — " : "Aplikacja PILOT — ") + state.company;
+    document.getElementById("actMail").href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(txt);
+    var wa = document.getElementById("actWa");
+    if(CFG.phone) wa.href = "https://wa.me/" + CFG.phone.replace(/\D/g,"") + "?text=" + encodeURIComponent(txt);
+    else wa.style.display = "none";
+    document.getElementById("actCopy").onclick = function(){
+      var box = document.getElementById("copyBox"); box.hidden = false;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){
+        var b = document.getElementById("actCopy"); var old = b.innerHTML;
+        b.innerHTML = (lang==="en" ? "Copied ✓" : "Skopiowane ✓");
+        setTimeout(function(){ b.innerHTML = old; }, 2000);
+      });
+      else { var r = document.createRange(); r.selectNodeContents(box); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    };
+    if(CFG.formEndpoint){
+      fetch(CFG.formEndpoint, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify(state)}).catch(function(){});
+    }
+  }
+
+  /* pricing CTA pre-select track */
+  document.querySelectorAll("[data-track]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var v = a.dataset.track;
+      var input = document.querySelector('#tracks input[value="' + v + '"]');
+      if(input) input.checked = true;
+      state.track = v;
+      go(1);
+    });
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
