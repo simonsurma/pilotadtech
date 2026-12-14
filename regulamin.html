@@ -139,24 +139,140 @@ th{font-family:var(--disp);font-size:13px;text-transform:uppercase;letter-spacin
     <a href="index.html">Strona główna</a>
     <a href="regulamin.html">Regulamin</a>
     <a href="polityka-prywatnosci.html">Polityka prywatności</a>
-    <a href="#" id="ckOpen">Ustawienia cookies</a>
+    <a href="#cookies" data-ck-open>Ustawienia cookies</a>
   </div>
 </div></footer>
-<div class="cb" id="ck">
-  <div class="cb-in">
-    <p>Używamy wyłącznie niezbędnych plików cookies i pamięci przeglądarki, żeby strona działała i żeby zapamiętać ten wybór. Nie zbieramy danych do marketingu. Szczegóły w <a href="polityka-prywatnosci.html#cookies">polityce prywatności</a>.</p>
-    <button id="ckOk">Rozumiem</button>
+<!-- ===== cookies ===== -->
+<div class="ckb" id="ck" role="dialog" aria-live="polite" aria-label="Zgoda na pliki cookies" hidden>
+  <div class="ckb-in">
+    <div class="ckb-txt">
+      <b>Cookies i prywatność</b>
+      <p>Ta strona zapisuje w Twojej przeglądarce wyłącznie Twój wybór zgód. Nie używamy cookies marketingowych ani analitycznych. <a href="polityka-prywatnosci.html#cookies">Polityka prywatności</a></p>
+    </div>
+    <div class="ckb-btns">
+      <button type="button" class="ckbtn ckbtn-line" data-ck="settings">Ustawienia</button>
+      <button type="button" class="ckbtn ckbtn-line" data-ck="reject">Tylko niezbędne</button>
+      <button type="button" class="ckbtn ckbtn-primary" data-ck="accept">Akceptuj wszystkie</button>
+    </div>
   </div>
 </div>
+
+<div class="ckm" id="ckm" role="dialog" aria-modal="true" aria-labelledby="ckmTitle" hidden>
+  <div class="ckm-box">
+    <div class="ckm-head">
+      <h3 id="ckmTitle">Ustawienia cookies</h3>
+      <button type="button" class="ckm-x" id="ckmClose" aria-label="Zamknij">&times;</button>
+    </div>
+    <p class="ckm-lead">Decydujesz, na co się zgadzasz. Wybór możesz zmienić w każdej chwili - link „Ustawienia cookies" jest w stopce.</p>
+    <ul class="ckm-list">
+      <li>
+        <div class="ckm-item">
+          <b>Niezbędne<em>zawsze</em></b>
+          <p>Zapis Twojego wyboru w pamięci przeglądarki (localStorage) i czcionki potrzebne do wyświetlenia strony. Bez tego strona pytałaby o zgodę przy każdym wejściu.</p>
+        </div>
+        <span class="ck-sw ck-sw-locked" aria-hidden="true"><i></i></span>
+      </li>
+      <li>
+        <div class="ckm-item">
+          <b>Statystyka i marketing<em>opcjonalne</em></b>
+          <p>Narzędzia pomiarowe i piksele reklamowe. Obecnie nie mamy ich włączonych - jeśli się pojawią, wczytają się tylko po Twojej zgodzie.</p>
+        </div>
+        <button type="button" class="ck-sw" role="switch" aria-checked="false" data-ck-cat="ext" aria-label="Statystyka i marketing"><i></i></button>
+      </li>
+    </ul>
+    <div class="ckm-foot">
+      <button type="button" class="ckbtn ckbtn-line" data-ck="reject">Tylko niezbędne</button>
+      <button type="button" class="ckbtn ckbtn-dark" data-ck="save">Zapisz wybór</button>
+      <button type="button" class="ckbtn ckbtn-primary" data-ck="accept">Akceptuj wszystkie</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.ckb{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#08211A;color:#EDF7F2;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -18px 40px rgba(8,33,26,.32)}
+.ckb[hidden]{display:none}
+.ckb-in{max-width:1200px;margin:0 auto;padding:16px clamp(18px,5vw,64px);display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+.ckb-txt{flex:1 1 380px;min-width:0}
+.ckb-txt b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:14.5px;letter-spacing:.01em;margin-bottom:4px;color:#fff}
+.ckb-txt p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(237,247,242,.74);max-width:76ch}
+.ckb-txt a{color:#fff;text-decoration:none;border-bottom:1px solid #14B87A}
+.ckb-btns{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.ckbtn{font:inherit;font-size:13.5px;font-weight:600;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.ckbtn-line{background:transparent;color:#EDF7F2;border-color:rgba(237,247,242,.35)}
+.ckbtn-line:hover{border-color:#EDF7F2}
+.ckbtn-primary{background:#14B87A;color:#062018}
+.ckbtn-primary:hover{background:#0FA36B;color:#fff}
+.ckbtn-dark{background:#08211A;color:#fff;border-color:#08211A}
+.ckbtn-dark:hover{background:#0C2B22}
+.ckm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(6,20,16,.72);backdrop-filter:blur(4px);padding:20px}
+.ckm[hidden]{display:none}
+.ckm-box{width:min(580px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:#173E32;border:1px solid #DDE9E3;border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 70px rgba(0,0,0,.35);font-family:"Inter Tight",system-ui,sans-serif}
+.ckm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px}
+.ckm-head h3{font-family:"Sora",system-ui,sans-serif;font-size:20px;letter-spacing:-.02em;margin:0;color:#08211A}
+.ckm-x{background:none;border:1px solid #DDE9E3;border-radius:9px;width:34px;height:34px;font-size:19px;line-height:1;color:#5F7C72;cursor:pointer;flex:none}
+.ckm-x:hover{border-color:#08211A;color:#08211A}
+.ckm-lead{font-size:13.5px;line-height:1.6;color:#5F7C72;margin:0 0 18px}
+.ckm-list{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid #DDE9E3}
+.ckm-list li{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid #DDE9E3}
+.ckm-item b{display:block;font-family:"Sora",system-ui,sans-serif;font-size:14.5px;font-weight:600;margin-bottom:3px;color:#08211A}
+.ckm-item b em{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5F7C72;margin-left:7px;font-weight:500;font-family:"Inter Tight",sans-serif}
+.ckm-item p{margin:0;font-size:12.5px;line-height:1.55;color:#5F7C72}
+.ck-sw{width:46px;height:26px;border-radius:999px;border:1px solid #C7DBD2;background:#DCF0E7;position:relative;cursor:pointer;flex:none;transition:background .2s,border-color .2s;padding:0}
+.ck-sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .2s}
+.ck-sw[aria-checked="true"]{background:#08211A;border-color:#08211A}
+.ck-sw[aria-checked="true"] i{transform:translateX(20px)}
+.ck-sw-locked{background:#EDF7F2;border-color:#DDE9E3;cursor:default}
+.ck-sw-locked i{transform:translateX(20px);background:#08211A}
+#ckm .ckbtn-line{color:#173E32;border-color:#C7DBD2}
+#ckm .ckbtn-line:hover{border-color:#08211A}
+.ckm-foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ckm-foot [data-ck="reject"]{order:1}
+.ckm-foot [data-ck="save"]{order:2}
+.ckm-foot [data-ck="accept"]{order:3}
+@media(max-width:560px){.ckb-btns{width:100%}.ckb-btns .ckbtn{flex:1 1 auto;text-align:center}.ckm-foot .ckbtn{flex:1 1 100%}}
+</style>
+
 <script>
 (function(){
-  var K="pilot_ck_v1", bar=document.getElementById("ck"), ok=document.getElementById("ckOk");
-  function show(){bar.classList.add("on")}
-  function hide(){bar.classList.remove("on")}
-  try{ if(!localStorage.getItem(K)) show(); }catch(e){ show(); }
-  ok.addEventListener("click",function(){ try{localStorage.setItem(K,new Date().toISOString())}catch(e){} hide(); });
-  var re=document.getElementById("ckOpen");
-  if(re) re.addEventListener("click",function(e){ e.preventDefault(); try{localStorage.removeItem(K)}catch(e2){} show(); });
+  var K="pilot_ck_v2", MAX=365*24*3600*1000;
+  function read(){
+    try{ var v=JSON.parse(localStorage.getItem(K)||"null"); if(!v||!v.ts||Date.now()-v.ts>MAX) return null; return v; }catch(e){return null}
+  }
+  function write(ext){
+    var v={ext:!!ext,ts:Date.now()};
+    try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){}
+    return v;
+  }
+  var consent=read(), bar=document.getElementById("ck"), modal=document.getElementById("ckm");
+  if(!bar||!modal) return;
+  function sync(){ var s=modal.querySelector('[data-ck-cat="ext"]'); if(s) s.setAttribute("aria-checked", consent&&consent.ext?"true":"false"); }
+  function open(){ sync(); modal.hidden=false; var x=document.getElementById("ckmClose"); if(x) x.focus({preventScroll:true}); }
+  function close(){ modal.hidden=true; if(!consent) bar.hidden=false; }
+  function save(ext){ consent=write(ext); bar.hidden=true; sync(); close(); syncExternal(consent.ext); }
+  function syncExternal(on){
+    document.querySelectorAll('[data-consent-ext]').forEach(function(el){
+      if(on){ var s=el.getAttribute("data-src"); if(s&&!el.src) el.src=s; }
+    });
+  }
+  document.addEventListener("click", function(e){
+    var t=e.target.closest?e.target.closest("[data-ck],[data-ck-open],[data-ck-cat],#ckmClose"):null;
+    if(!t) return;
+    if(t.id==="ckmClose"){ close(); return; }
+    if(t.hasAttribute("data-ck-open")){ e.preventDefault(); bar.hidden=true; open(); return; }
+    if(t.hasAttribute("data-ck-cat")){ t.setAttribute("aria-checked", t.getAttribute("aria-checked")==="true"?"false":"true"); return; }
+    var a=t.getAttribute("data-ck");
+    if(a==="accept") save(true);
+    else if(a==="reject") save(false);
+    else if(a==="settings"){ bar.hidden=true; open(); }
+    else if(a==="save"){ var s=modal.querySelector('[data-ck-cat="ext"]'); save(s&&s.getAttribute("aria-checked")==="true"); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape" && !modal.hidden) close();
+  });
+  if(location.hash==="#cookies"){ bar.hidden=true; open(); }
+  else if(!consent){ bar.hidden=false; }
+  else { syncExternal(consent.ext); }
 })();
 </script>
+
 </html>
